@@ -15,35 +15,35 @@
 const BOOK_PHRASES = [
   {
     tag: "Enfance 🎒",
-    text: "Depuis toutes petites, on a toujours eu un don rare : transformer la moindre journée banale en fou rire incontrôlable."
+    text: "Depuis toutes petites 🎒, on a toujours eu un don rare : transformer la moindre journée banale en fou rire incontrôlable 😂✨."
   },
   {
     tag: "Lycée 🔥",
-    text: "Nos retrouvailles au lycée ? Deux secondes chrono pour reprendre nos bêtises exactement là où on les avait laissées !"
+    text: "Nos retrouvailles au lycée ? 🏫 Deux secondes chrono pour reprendre nos bêtises exactement là où on les avait laissées ! 🔥🤝"
   },
   {
     tag: "Sans filtre 😂",
-    text: "Avec toi, zéro discours : un simple regard suffit pour savoir exactement ce qu’on pense… et éclater de rire au pire moment."
+    text: "Avec toi, zéro discours 👀 : un simple regard suffit pour savoir exactement ce qu’on pense… et éclater de rire au pire moment 🤭💥."
   },
   {
     tag: "France ✈️",
-    text: "Même partie en France, rien n’a changé : mêmes vocaux interminables, même humour douteux, même complicité à 100 %."
+    text: "Même partie en France 🇫🇷✈️, rien n’a changé : mêmes vocaux interminables 🎙️, même humour douteux, même complicité à 100 % 💯💛."
   },
   {
     tag: "Dubaï 🏙️",
-    text: "Note officielle pour tes 20 ans : notre futur voyage à Dubaï est toujours validé. Prépare les lunettes de soleil et les photos !"
+    text: "Note officielle pour tes 20 ans 📝 : notre futur voyage à Dubaï 🏙️🌴 est toujours validé. Prépare les lunettes de soleil et les photos ! 😎📸"
   },
   {
     tag: "Canada 🍁",
-    text: "Et juste après, cap sur le Canada ! Lacs turquoise, grands espaces, et nous deux en train de raconter n’importe quoi devant les montagnes."
+    text: "Et juste après, cap sur le Canada ! 🍁🏔️ Lacs turquoise, grands espaces, et nous deux en train de raconter n’importe quoi devant les montagnes 🛶😂."
   },
   {
     tag: "Vingt ans 🌟",
-    text: "20 ans le 12 avril ! Garde cette énergie solaire, cette joie de vivre et cette folie qui rendent chaque moment meilleur avec toi."
+    text: "20 ans le 12 avril ! 🎂✨ Garde cette énergie solaire ☀️, cette joie de vivre et cette folie qui rendent chaque moment meilleur avec toi 💖."
   },
   {
     tag: "Pour toujours 🎉",
-    text: "Peu importe les fuseaux horaires, FG : je serai toujours au premier rang pour célébrer tes victoires et planifier nos prochains délires."
+    text: "Peu importe les fuseaux horaires 🌍, FG : je serai toujours au premier rang pour célébrer tes victoires 🏆 et planifier nos prochains délires 🥳🚀."
   }
 ];
 
@@ -627,11 +627,11 @@ function startCakePreparation() {
   btnBakeCake.classList.add("is-hidden");
 
   const sequence = [
-    { delay: 0, stage: "stand", label: "Mise en place du plateau turbo brillant…" },
-    { delay: 620, stage: "sponge", label: "Empilage de la génoise ultra moelleuse…" },
-    { delay: 1280, stage: "icing", label: "Pluie de glaçage coloré…" },
-    { delay: 1960, stage: "deco", label: "Pose du badge « 20 » et des vermicelles…" },
-    { delay: 2650, stage: "lit", label: "Bougies allumées ! Fais ton plus grand vœu 🔥" }
+    { delay: 0, stage: "stand", label: "Mise en place du plateau turbo brillant… ✨" },
+    { delay: 620, stage: "sponge", label: "Empilage de la génoise ultra moelleuse… 🍰" },
+    { delay: 1280, stage: "icing", label: "Pluie de glaçage coloré… 🎨🧁" },
+    { delay: 1960, stage: "deco", label: "Pose du badge « 20 » et des vermicelles… 🌈" },
+    { delay: 2650, stage: "lit", label: "Bougies allumées ! Fais ton plus grand vœu 🕯️🔥" }
   ];
 
   sequence.forEach((item) => {

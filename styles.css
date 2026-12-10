@@ -39,8 +39,11 @@ body {
   font-family: var(--font-sans);
   color: var(--ink);
   background: #170f2b;
+  min-height: 100vh;
+  min-height: 100dvh;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
   display: flex;
   flex-direction: column;
@@ -183,28 +186,29 @@ body {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 16px 16px 8px;
+  padding: 12px 12px 6px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .edition-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
+  gap: 7px;
+  padding: 6px 11px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.86);
   border: 1px solid rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(12px);
   box-shadow: 0 8px 20px rgba(20, 12, 42, 0.16);
-  font-size: 0.68rem;
+  font-size: clamp(0.58rem, 2.5vw, 0.68rem);
   font-weight: 800;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--ink);
+  max-width: 100%;
 }
 
 .edition-dot {
@@ -563,8 +567,10 @@ body {
   font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 600;
-  padding: 14px 28px;
+  min-height: 48px;
+  padding: 13px 26px;
   cursor: pointer;
+  touch-action: manipulation;
   transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
 }
 
@@ -1192,6 +1198,68 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* ---------- Mobile (< 540px) : Ergonomie téléphone optimisée ---------- */
+@media (max-width: 539px) {
+  .top-bar {
+    justify-content: center;
+  }
+
+  .top-controls {
+    width: 100%;
+    justify-content: space-between;
+    margin-left: 0;
+  }
+
+  .stage {
+    padding: 6px 12px 26px;
+  }
+
+  .card {
+    padding: 24px 18px;
+    border-radius: 22px;
+  }
+
+  .card--story .actions {
+    align-items: center;
+  }
+
+  .btn {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .actions--split {
+    flex-direction: column;
+  }
+
+  .book-header {
+    padding: 13px 14px;
+    margin-bottom: 12px;
+  }
+
+  .book-page--right {
+    min-height: 245px;
+    touch-action: manipulation;
+  }
+
+  .page-inner {
+    padding: 18px 16px 16px;
+  }
+
+  .cake-stage {
+    max-width: min(275px, 76vw);
+  }
+
+  .floating-stickers .sticker {
+    opacity: 0.45;
+  }
+
+  .s5,
+  .s6 {
+    display: none;
+  }
 }
 
 /* ---------- Responsive Tablette & Desktop ---------- */

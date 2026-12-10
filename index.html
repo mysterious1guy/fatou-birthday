@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20 ans de FG — Édition Spéciale 12 Avril</title>
+  <meta
+    name="description"
+    content="Une capsule interactive créée pour les 20 ans de Fatou Gueye (FG), le 12 avril."
+  />
+  <meta name="theme-color" content="#fdf8f2" />
+
+  <!-- Typographies éditoriales chaleureuses (avec fallbacks système élégants) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Halo d'ambiance discret en arrière-plan -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--one"></div>
+    <div class="ambient-orb ambient-orb--two"></div>
+  </div>
+
+  <!-- En-tête discret avec mention obligatoire et contrôle audio -->
+  <header class="top-bar">
+    <div class="edition-pill" aria-label="Édition spéciale 12 avril, 20 ans de FG">
+      <span class="edition-dot" aria-hidden="true"></span>
+      <span>ÉDITION SPÉCIALE 12 AVRIL — 20 ANS DE FG</span>
+    </div>
+
+    <div class="top-controls">
+      <div class="step-dots" aria-label="Progression du parcours" role="status">
+        <span class="step-dot is-active" data-step-dot="1"></span>
+        <span class="step-dot" data-step-dot="2"></span>
+        <span class="step-dot" data-step-dot="3"></span>
+        <span class="step-dot" data-step-dot="4"></span>
+        <span class="step-dot" data-step-dot="5"></span>
+      </div>
+
+      <button
+        id="sound-toggle"
+        class="sound-btn"
+        type="button"
+        aria-label="Couper ou réactiver le son"
+        aria-pressed="false"
+        title="Son activé"
+      >
+        <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteneur principal : UN SEUL ÉCRAN ACTIF À LA FOIS -->
+  <main class="stage">
+    <!-- ================= ÉTAPE 1 : ENTRÉE ================= -->
+    <section
+      id="step-1"
+      class="screen is-active"
+      aria-labelledby="step-1-title"
+      data-step="1"
+    >
+      <div class="card card--welcome">
+        <div class="monogram" aria-hidden="true">
+          <span>FG</span>
+          <small>20</small>
+        </div>
+
+        <p class="eyebrow">12 avril · Capsule privée</p>
+        <h1 id="step-1-title" class="display-title">
+          Salut Fatou.<br />
+          <span class="title-accent">Prends juste deux minutes.</span>
+        </h1>
+
+        <p class="lead-text">
+          Pas de long discours compliqué, juste un petit espace préparé pour tes
+          <strong>20 ans</strong>. Installe-toi bien, monte un peu le son si tu
+          peux, et laisse-toi guider.
+        </p>
+
+        <div class="actions">
+          <button id="btn-start" class="btn btn--primary" type="button">
+            Clique ici
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉTAPE 2 : HUMOUR / COMPLICITÉ ================= -->
+    <section
+      id="step-2"
+      class="screen"
+      aria-labelledby="step-2-title"
+      aria-hidden="true"
+      hidden
+      data-step="2"
+    >
+      <div class="card card--story">
+        <p class="eyebrow">Avant de commencer · Petit rappel des faits</p>
+        <h2 id="step-2-title" class="section-title">
+          De la cour d’école à la France, zéro évolution… et c’est tant mieux.
+        </h2>
+
+        <div class="story-blocks">
+          <p>
+            On se connaît depuis l’enfance — littéralement l’époque où nos
+            plus grands drames étaient une gomme perdue ou la fin de la récré.
+            Puis le destin a eu la bonne idée de nous réunir au lycée, où on a
+            repris exactement là où on s’était arrêtés, comme si le temps n’avait
+            pas bougé d’un millimètre.
+          </p>
+          <p>
+            Et puis tu es partie en France. Certains auraient pu croire que la
+            distance calmerait nos bêtises. Spoiler : pas du tout. Même humour
+            douteux, mêmes fous rires pour rien, même complicité instantanée dès
+            qu’on se capte.
+          </p>
+        </div>
+
+        <blockquote class="witty-callout">
+          Officiellement 20 ans aujourd’hui. Officieusement, toujours la même
+          FG depuis le premier jour.
+        </blockquote>
+
+        <div class="actions">
+          <button id="btn-open-book" class="btn btn--primary" type="button">
+            Clique ici pour ouvrir le livre
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉTAPE 3 : LE LIVRE INTERACTIF ================= -->
+    <section
+      id="step-3"
+      class="screen"
+      aria-labelledby="step-3-title"
+      aria-hidden="true"
+      hidden
+      data-step="3"
+    >
+      <div class="book-wrapper">
+        <header class="book-header">
+          <p class="eyebrow">Chapitre spécial · Les pages de FG</p>
+          <h2 id="step-3-title" class="section-title section-title--compact">
+            Quelques mots tournés page après page
+          </h2>
+
+          <div class="book-progress" aria-live="polite">
+            <span id="book-progress-label" class="book-progress-label">
+              Page 1 / 8
+            </span>
+            <div class="book-progress-track" aria-hidden="true">
+              <div id="book-progress-fill" class="book-progress-fill"></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Scène 3D du livre -->
+        <div class="book-scene">
+          <div id="interactive-book" class="book" data-state="open">
+            <!-- Couverture fermée (visible uniquement lors de la fermeture) -->
+            <div class="book-closed-cover" aria-hidden="true">
+              <div class="cover-spine-band"></div>
+              <div class="cover-frame">
+                <span class="cover-date">12 AVRIL</span>
+                <strong class="cover-title">Fatou Gueye</strong>
+                <span class="cover-subtitle">Édition Vingt Ans</span>
+                <span class="cover-ornament">✦</span>
+              </div>
+            </div>
+
+            <!-- Corps du livre ouvert -->
+            <div class="book-spread">
+              <!-- Page gauche (décorative sur grand écran) -->
+              <div class="book-page book-page--left" aria-hidden="true">
+                <div class="page-inner page-inner--left">
+                  <span class="page-kicker">12 AVRIL · FG</span>
+                  <div id="book-left-number" class="page-big-num">01</div>
+                  <p id="book-left-tag" class="page-tag">Souvenir</p>
+                  <div class="page-divider"></div>
+                  <p class="page-footnote">Pour tes 20 ans</p>
+                </div>
+              </div>
+
+              <!-- Reliure centrale -->
+              <div class="book-spine" aria-hidden="true"></div>
+
+              <!-- Page droite interactive -->
+              <div
+                id="book-active-page"
+                class="book-page book-page--right"
+                role="button"
+                tabindex="0"
+                aria-label="Page du livre, cliquer pour passer à la phrase suivante"
+              >
+                <div class="page-inner page-inner--right">
+                  <div class="page-mobile-meta">
+                    <span id="book-mobile-tag" class="page-tag-pill">Souvenir</span>
+                    <span id="book-mobile-num" class="page-num-mini">01</span>
+                  </div>
+
+                  <p id="book-phrase-text" class="book-phrase"></p>
+
+                  <div class="page-corner-hint">
+                    <span id="book-tap-hint">Touche la page pour continuer</span>
+                    <span class="corner-arrow" aria-hidden="true">→</span>
+                  </div>
+                </div>
+
+                <!-- Feuille animée qui tourne lors du changement de page -->
+                <div id="book-flip-sheet" class="book-flip-sheet" aria-hidden="true">
+                  <div class="flip-sheet-front"></div>
+                  <div class="flip-sheet-back"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrôles du livre ouvert -->
+        <div id="book-open-controls" class="actions actions--split">
+          <button id="btn-book-next" class="btn btn--primary" type="button">
+            Suivant
+          </button>
+          <button id="btn-book-close" class="btn btn--ghost" type="button">
+            Fermer le livre
+          </button>
+        </div>
+
+        <!-- Bouton révélé une fois le livre fermé -->
+        <div id="book-closed-controls" class="actions is-hidden">
+          <p class="closed-note">Le livre est refermé, mais la suite t’attend.</p>
+          <button id="btn-after-book" class="btn btn--primary" type="button">
+            Clique ici pour la suite
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉTAPE 4 : LE GÂTEAU & JOYEUX ANNIVERSAIRE ================= -->
+    <section
+      id="step-4"
+      class="screen"
+      aria-labelledby="step-4-title"
+      aria-hidden="true"
+      hidden
+      data-step="4"
+    >
+      <div class="card card--cake">
+        <p class="eyebrow">Le moment tant attendu</p>
+        <h2 id="step-4-title" class="section-title section-title--compact">
+          Un vœu pour tes 20 ans
+        </h2>
+
+        <p id="cake-status-text" class="cake-status" aria-live="polite">
+          Tout est prêt en cuisine. Il ne manque plus que toi.
+        </p>
+
+        <!-- Scène SVG / CSS du gâteau qui s'assemble étape par étape -->
+        <div class="cake-stage" aria-label="Illustration animée du gâteau d'anniversaire">
+          <div id="cake-scene" class="cake-scene" data-stage="idle">
+            <!-- Halo lumineux quand les bougies sont allumées -->
+            <div class="cake-glow" aria-hidden="true"></div>
+
+            <svg
+              class="cake-svg"
+              viewBox="0 0 320 280"
+              role="img"
+              aria-label="Gâteau d'anniversaire avec décoration 20 et bougies"
+            >
+              <defs>
+                <linearGradient id="standGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#d7c2ad" />
+                  <stop offset="50%" stop-color="#f3e6d8" />
+                  <stop offset="100%" stop-color="#c9b097" />
+                </linearGradient>
+                <linearGradient id="spongeBottomGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f4c794" />
+                  <stop offset="100%" stop-color="#df9e63" />
+                </linearGradient>
+                <linearGradient id="spongeTopGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#f8d4a7" />
+                  <stop offset="100%" stop-color="#e5a96f" />
+                </linearGradient>
+                <linearGradient id="icingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff8f4" />
+                  <stop offset="100%" stop-color="#f6dfd3" />
+                </linearGradient>
+                <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f5d982" />
+                  <stop offset="50%" stop-color="#d89e3c" />
+                  <stop offset="100%" stop-color="#b97b22" />
+                </linearGradient>
+                <radialGradient id="flameOuter" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#fff4b8" />
+                  <stop offset="55%" stop-color="#ff9d2e" />
+                  <stop offset="100%" stop-color="#e65322" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Ombre au sol -->
+              <ellipse class="cake-shadow" cx="160" cy="256" rx="108" ry="12" fill="rgba(44, 34, 30, 0.1)" />
+
+              <!-- 1. SOCLE -->
+              <g class="cake-part cake-stand">
+                <rect x="142" y="218" width="36" height="28" rx="4" fill="url(#standGrad)" />
+                <ellipse cx="160" cy="248" rx="58" ry="9" fill="url(#standGrad)" />
+                <ellipse cx="160" cy="218" rx="112" ry="13" fill="#e9d8c7" />
+                <ellipse cx="160" cy="215" rx="112" ry="11" fill="#fbf4ec" stroke="#dbc5b0" stroke-width="1.5" />
+              </g>
+
+              <!-- 2. GÉNOISE (2 étages + garniture centrale) -->
+              <g class="cake-part cake-sponge">
+                <!-- Étage inférieur -->
+                <rect x="68" y="156" width="184" height="58" rx="14" fill="url(#spongeBottomGrad)" />
+                <!-- Crème intermédiaire -->
+                <rect x="66" y="150" width="188" height="11" rx="5.5" fill="#f9e6da" />
+                <!-- Étage supérieur -->
+                <rect x="86" y="102" width="148" height="50" rx="13" fill="url(#spongeTopGrad)" />
+              </g>
+
+              <!-- 3. GLAÇAGE & COULURES -->
+              <g class="cake-part cake-icing">
+                <!-- Glaçage étage bas -->
+                <path
+                  d="M68 158 Q68 151 78 151 L242 151 Q252 151 252 158 L252 174
+                     Q244 185 236 174 Q228 164 220 179 Q211 193 203 176
+                     Q194 162 185 182 Q176 196 168 175 Q160 163 151 180
+                     Q142 194 134 176 Q125 162 116 181 Q107 192 98 174
+                     Q90 164 81 177 Q73 186 68 172 Z"
+                  fill="#f3cbc0"
+                />
+                <!-- Glaçage étage haut -->
+                <path
+                  d="M86 105 Q86 96 98 96 L222 96 Q234 96 234 105 L234 123
+                     Q225 135 216 122 Q208 111 199 128 Q191 141 182 123
+                     Q173 111 164 130 Q155 142 146 123 Q137 110 128 128
+                     Q119 140 110 123 Q101 112 94 126 Q89 133 86 121 Z"
+                  fill="url(#icingGrad)"
+                />
+                <!-- Liseré brillant sur le dessus -->
+                <ellipse cx="160" cy="99" rx="72" ry="9" fill="#ffffff" opacity="0.65" />
+              </g>
+
+              <!-- 4. DÉCORATION "20" & PÉPITES -->
+              <g class="cake-part cake-deco">
+                <!-- Petites perles décoratives -->
+                <circle cx="98" cy="147" r="3.5" fill="#d89e3c" />
+                <circle cx="122" cy="147" r="3.5" fill="#c86d51" />
+                <circle cx="147" cy="147" r="3.5" fill="#d89e3c" />
+                <circle cx="173" cy="147" r="3.5" fill="#c86d51" />
+                <circle cx="198" cy="147" r="3.5" fill="#d89e3c" />
+                <circle cx="222" cy="147" r="3.5" fill="#c86d51" />
+
+                <!-- Médaillon "20" au centre du gâteau -->
+                <circle cx="160" cy="184" r="22" fill="#fffaf5" stroke="url(#goldGrad)" stroke-width="2.5" />
+                <text
+                  x="160"
+                  y="191"
+                  text-anchor="middle"
+                  class="cake-number-text"
+                  fill="#b97b22"
+                >
+                  20
+                </text>
+
+                <!-- Étoiles fines autour -->
+                <path d="M104 176 L106 181 L111 183 L106 185 L104 190 L102 185 L97 183 L102 181 Z" fill="#d89e3c" opacity="0.85" />
+                <path d="M216 176 L218 181 L223 183 L218 185 L216 190 L214 185 L209 183 L214 181 Z" fill="#d89e3c" opacity="0.85" />
+              </g>
+
+              <!-- 5. BOUGIES + FLAMMES + FUMÉE -->
+              <g class="cake-part cake-candles">
+                <!-- Bougie gauche -->
+                <g class="candle" transform="translate(128, 56)">
+                  <rect x="-5" y="10" width="10" height="34" rx="4" fill="#e98a73" />
+                  <path d="M-5 19 L5 15 M-5 29 L5 25 M-5 39 L5 35" stroke="#fff6f0" stroke-width="2" stroke-linecap="round" />
+                  <line x1="0" y1="4" x2="0" y2="10" stroke="#47362e" stroke-width="1.8" stroke-linecap="round" />
+                  <g class="candle-flame">
+                    <ellipse cx="0" cy="-4" rx="8" ry="12" fill="url(#flameOuter)" opacity="0.55" />
+                    <path d="M0 -13 C5 -6 5 1 0 3 C-5 1 -5 -6 0 -13 Z" fill="#ff9f2e" />
+                    <path d="M0 -8 C2.5 -4 2.5 0 0 1.5 C-2.5 0 -2.5 -4 0 -8 Z" fill="#fff7cc" />
+                  </g>
+                  <g class="smoke-puff" aria-hidden="true">
+                    <circle cx="0" cy="-4" r="3" fill="#b8aca6" />
+                    <circle cx="-3" cy="-12" r="4" fill="#c7bdb7" />
+                  </g>
+                </g>
+
+                <!-- Bougie centre -->
+                <g class="candle" transform="translate(160, 50)">
+                  <rect x="-5" y="10" width="10" height="38" rx="4" fill="#d89e3c" />
+                  <path d="M-5 19 L5 15 M-5 29 L5 25 M-5 39 L5 35" stroke="#fff9eb" stroke-width="2" stroke-linecap="round" />
+                  <line x1="0" y1="4" x2="0" y2="10" stroke="#47362e" stroke-width="1.8" stroke-linecap="round" />
+                  <g class="candle-flame">
+                    <ellipse cx="0" cy="-4" rx="8.5" ry="13" fill="url(#flameOuter)" opacity="0.6" />
+                    <path d="M0 -14 C5.5 -6.5 5.5 1 0 3 C-5.5 1 -5.5 -6.5 0 -14 Z" fill="#ff9f2e" />
+                    <path d="M0 -8.5 C2.5 -4 2.5 0 0 1.5 C-2.5 0 -2.5 -4 0 -8.5 Z" fill="#fff7cc" />
+                  </g>
+                  <g class="smoke-puff" aria-hidden="true">
+                    <circle cx="1" cy="-5" r="3.2" fill="#b8aca6" />
+                    <circle cx="3" cy="-14" r="4.2" fill="#c7bdb7" />
+                  </g>
+                </g>
+
+                <!-- Bougie droite -->
+                <g class="candle" transform="translate(192, 56)">
+                  <rect x="-5" y="10" width="10" height="34" rx="4" fill="#c86d51" />
+                  <path d="M-5 19 L5 15 M-5 29 L5 25 M-5 39 L5 35" stroke="#fff6f0" stroke-width="2" stroke-linecap="round" />
+                  <line x1="0" y1="4" x2="0" y2="10" stroke="#47362e" stroke-width="1.8" stroke-linecap="round" />
+                  <g class="candle-flame">
+                    <ellipse cx="0" cy="-4" rx="8" ry="12" fill="url(#flameOuter)" opacity="0.55" />
+                    <path d="M0 -13 C5 -6 5 1 0 3 C-5 1 -5 -6 0 -13 Z" fill="#ff9f2e" />
+                    <path d="M0 -8 C2.5 -4 2.5 0 0 1.5 C-2.5 0 -2.5 -4 0 -8 Z" fill="#fff7cc" />
+                  </g>
+                  <g class="smoke-puff" aria-hidden="true">
+                    <circle cx="-1" cy="-4" r="3" fill="#b8aca6" />
+                    <circle cx="2" cy="-12" r="4" fill="#c7bdb7" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Boutons progressifs de l'étape 4 -->
+        <div class="cake-actions">
+          <button id="btn-bake-cake" class="btn btn--primary" type="button">
+            Clique ici pour préparer le gâteau
+          </button>
+
+          <button id="btn-blow-candles" class="btn btn--primary is-hidden" type="button">
+            Clique ici pour souffler les bougies
+          </button>
+
+          <div id="birthday-celebration" class="birthday-celebration is-hidden">
+            <h3 class="celebration-title">Joyeux 20e anniversaire, Fatou Gueye !</h3>
+            <p class="celebration-text">
+              Que cette nouvelle décennie t’apporte autant de lumière, de
+              réussites et de fous rires que tu en sèmes autour de toi.
+            </p>
+            <button id="btn-finish" class="btn btn--primary" type="button">
+              Terminer
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ÉTAPE 5 : ÉCRAN FINAL "USAGE UNIQUE" ================= -->
+    <section
+      id="step-5"
+      class="screen"
+      aria-labelledby="step-5-title"
+      aria-hidden="true"
+      hidden
+      data-step="5"
+    >
+      <div class="card card--final">
+        <div class="capsule-seal" aria-hidden="true">
+          <span>✦</span>
+        </div>
+
+        <p class="eyebrow">12 avril · Capsule refermée</p>
+        <h2 id="step-5-title" class="section-title">
+          Bon vingtième anniversaire, FG.
+        </h2>
+
+        <p class="final-message">
+          Cette capsule du 12 avril est maintenant terminée. Rafraîchis la page
+          si tu veux revivre le moment depuis le début.
+        </p>
+
+        <div class="final-signature">
+          <span>Avec toute mon amitié</span>
+          <strong>20 ans de Fatou Gueye</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bibliothèque canvas-confetti via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -3,57 +3,69 @@
  * 20 ANS DE FATOU GUEYE ("FG") — ÉDITION SPÉCIALE 12 AVRIL
  * ============================================================================
  * PERSONNALISATION RAPIDE :
- * Modifie librement les phrases du livre ci-dessous (tu peux mettre entre
- * 6 et 10 phrases, soit sous forme d'objet { tag, text }, soit directement
- * entre guillemets comme "Mon texte ici").
+ * Modifie librement les phrases du livre ci-dessous (entre 6 et 10 phrases,
+ * sous forme d'objet { tag, text } ou directement "Mon texte ici").
  *
  * NOTE : Aucune donnée n'est stockée dans localStorage, sessionStorage ou cookies.
  * Tout reste uniquement en mémoire vive (RAM) : rafraîchir la page relance
- * l'expérience depuis l'étape 1.
+ * toujours l'expérience depuis l'étape 1.
  * ============================================================================
  */
 
 const BOOK_PHRASES = [
   {
-    tag: "Enfance",
-    text: "Depuis toutes petites, on a toujours eu ce talent incroyable pour transformer n’importe quel moment banal en souvenir mémorable."
+    tag: "Enfance 🎒",
+    text: "Depuis toutes petites, on a toujours eu un don rare : transformer la moindre journée banale en fou rire incontrôlable."
   },
   {
-    tag: "Retrouvailles",
-    text: "Quand on s’est retrouvées au lycée, il n’a fallu que deux secondes pour que la machine à fous rires redémarre comme avant."
+    tag: "Lycée 🔥",
+    text: "Nos retrouvailles au lycée ? Deux secondes chrono pour reprendre nos bêtises exactement là où on les avait laissées !"
   },
   {
-    tag: "Sans filtre",
-    text: "Avec toi, pas besoin de faire semblant ni d’expliquer dix fois : un simple regard suffit généralement à déclencher la bêtise."
+    tag: "Sans filtre 😂",
+    text: "Avec toi, zéro discours : un simple regard suffit pour savoir exactement ce qu’on pense… et éclater de rire au pire moment."
   },
   {
-    tag: "Distance",
-    text: "Tu es partie en France, il y a des kilomètres entre nous, et pourtant j’ai toujours l’impression que tu habites juste au bout de la rue."
+    tag: "France ✈️",
+    text: "Même partie en France, rien n’a changé : mêmes vocaux interminables, même humour douteux, même complicité à 100 %."
   },
   {
-    tag: "Vingt ans",
-    text: "20 ans aujourd’hui, le 12 avril. Un nouveau chiffre, de grands projets, mais toujours la même personne lumineuse derrière."
+    tag: "Dubaï 🏙️",
+    text: "Note officielle pour tes 20 ans : notre futur voyage à Dubaï est toujours validé. Prépare les lunettes de soleil et les photos !"
   },
   {
-    tag: "Admiration",
-    text: "Je suis sincèrement fière de la femme que tu deviens : ambitieuse, drôle, solide, et toujours aussi fidèle à toi-même."
+    tag: "Canada 🍁",
+    text: "Et juste après, cap sur le Canada ! Lacs turquoise, grands espaces, et nous deux en train de raconter n’importe quoi devant les montagnes."
   },
   {
-    tag: "Promesse",
-    text: "Peu importe les années, les pays ou les emplois du temps chargés, tu auras toujours une place à part dans mon histoire."
+    tag: "Vingt ans 🌟",
+    text: "20 ans le 12 avril ! Garde cette énergie solaire, cette joie de vivre et cette folie qui rendent chaque moment meilleur avec toi."
   },
   {
-    tag: "Pour la suite",
-    text: "Alors profite de ta vingtaine à fond, FG. Le meilleur reste encore devant toi — et j’ai hâte d’applaudir chaque victoire."
+    tag: "Pour toujours 🎉",
+    text: "Peu importe les fuseaux horaires, FG : je serai toujours au premier rang pour célébrer tes victoires et planifier nos prochains délires."
   }
 ];
 
+// Palettes dynamiques pour colorer chaque page du livre
+const PAGE_PALETTES = [
+  ["#ff5d8f", "#ff9e00"],
+  ["#00bbf9", "#06d6a0"],
+  ["#8338ec", "#ff5d8f"],
+  ["#ff9e00", "#ffd166"],
+  ["#00bbf9", "#8338ec"],
+  ["#06d6a0", "#00bbf9"],
+  ["#ff5d8f", "#8338ec"],
+  ["#ff9e00", "#06d6a0"]
+];
+
 /* ============================================================================
-   GESTION AUDIO (WEB AUDIO API PURE, SANS FICHIER EXTERNE)
+   GESTION AUDIO (WEB AUDIO API PURE — MÉLODIE DOUBLÉE & CLAIRE)
    ============================================================================ */
 const AudioEngine = (() => {
   let ctx = null;
   let masterGain = null;
+  let compressor = null;
   let isMuted = false;
   let melodyTimers = [];
   let activeNodes = [];
@@ -64,8 +76,15 @@ const AudioEngine = (() => {
 
     if (!ctx) {
       ctx = new AudioCtx();
+      compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+      compressor.knee.setValueAtTime(20, ctx.currentTime);
+      compressor.ratio.setValueAtTime(4, ctx.currentTime);
+
       masterGain = ctx.createGain();
-      masterGain.gain.value = isMuted ? 0 : 0.85;
+      masterGain.gain.value = isMuted ? 0 : 1.0;
+
+      compressor.connect(masterGain);
       masterGain.connect(ctx.destination);
     }
 
@@ -85,7 +104,7 @@ const AudioEngine = (() => {
   function setMuted(muted) {
     isMuted = muted;
     if (masterGain && ctx) {
-      masterGain.gain.setTargetAtTime(isMuted ? 0 : 0.85, ctx.currentTime, 0.02);
+      masterGain.gain.setTargetAtTime(isMuted ? 0 : 1.0, ctx.currentTime, 0.02);
     }
   }
 
@@ -93,7 +112,7 @@ const AudioEngine = (() => {
     return isMuted;
   }
 
-  // Son doux au clic
+  // Son doux et pétillant au clic
   function playClick() {
     const audio = ensureContext();
     if (!audio || isMuted) return;
@@ -102,19 +121,19 @@ const AudioEngine = (() => {
     const osc = audio.createOscillator();
     const gain = audio.createGain();
 
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(620, now);
-    osc.frequency.exponentialRampToValueAtTime(420, now + 0.065);
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(580, now);
+    osc.frequency.exponentialRampToValueAtTime(860, now + 0.06);
 
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.12, now + 0.01);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+    gain.gain.linearRampToValueAtTime(0.18, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
 
     osc.connect(gain);
-    gain.connect(masterGain);
+    gain.connect(compressor);
 
     osc.start(now);
-    osc.stop(now + 0.08);
+    osc.stop(now + 0.095);
     trackNode(osc);
   }
 
@@ -124,7 +143,7 @@ const AudioEngine = (() => {
     if (!audio || isMuted) return;
 
     const now = audio.currentTime;
-    const bufferSize = Math.floor(audio.sampleRate * 0.14);
+    const bufferSize = Math.floor(audio.sampleRate * 0.15);
     const buffer = audio.createBuffer(1, bufferSize, audio.sampleRate);
     const data = buffer.getChannelData(0);
 
@@ -137,25 +156,25 @@ const AudioEngine = (() => {
 
     const filter = audio.createBiquadFilter();
     filter.type = "bandpass";
-    filter.frequency.setValueAtTime(1600, now);
-    filter.frequency.exponentialRampToValueAtTime(900, now + 0.14);
-    filter.Q.value = 1.4;
+    filter.frequency.setValueAtTime(1800, now);
+    filter.frequency.exponentialRampToValueAtTime(950, now + 0.14);
+    filter.Q.value = 1.2;
 
     const gain = audio.createGain();
     gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.08, now + 0.025);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    gain.gain.linearRampToValueAtTime(0.14, now + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
 
     noise.connect(filter);
     filter.connect(gain);
-    gain.connect(masterGain);
+    gain.connect(compressor);
 
     noise.start(now);
-    noise.stop(now + 0.15);
+    noise.stop(now + 0.16);
     trackNode(noise);
   }
 
-  function playNote(freq, startTime, duration, volume = 0.16) {
+  function playNote(freq, startTime, duration, volume = 0.25, bassFreq = null) {
     if (!ctx || isMuted) return;
 
     const oscMain = ctx.createOscillator();
@@ -169,24 +188,39 @@ const AudioEngine = (() => {
     oscHarm.frequency.setValueAtTime(freq * 2, startTime);
 
     const harmGain = ctx.createGain();
-    harmGain.gain.setValueAtTime(0.2, startTime);
+    harmGain.gain.setValueAtTime(0.24, startTime);
 
     noteGain.gain.setValueAtTime(0.0001, startTime);
     noteGain.gain.linearRampToValueAtTime(volume, startTime + 0.02);
-    noteGain.gain.exponentialRampToValueAtTime(0.0008, startTime + duration);
+    noteGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
 
     oscMain.connect(noteGain);
     oscHarm.connect(harmGain);
     harmGain.connect(noteGain);
-    noteGain.connect(masterGain);
+    noteGain.connect(compressor);
 
     oscMain.start(startTime);
     oscHarm.start(startTime);
-    oscMain.stop(startTime + duration + 0.03);
-    oscHarm.stop(startTime + duration + 0.03);
+    oscMain.stop(startTime + duration + 0.04);
+    oscHarm.stop(startTime + duration + 0.04);
 
     trackNode(oscMain);
     trackNode(oscHarm);
+
+    if (bassFreq) {
+      const bassOsc = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bassOsc.type = "sine";
+      bassOsc.frequency.setValueAtTime(bassFreq, startTime);
+      bassGain.gain.setValueAtTime(0.0001, startTime);
+      bassGain.gain.linearRampToValueAtTime(volume * 0.48, startTime + 0.03);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, startTime + duration * 1.1);
+      bassOsc.connect(bassGain);
+      bassGain.connect(compressor);
+      bassOsc.start(startTime);
+      bassOsc.stop(startTime + duration * 1.15);
+      trackNode(bassOsc);
+    }
   }
 
   function stopMelody() {
@@ -202,15 +236,16 @@ const AudioEngine = (() => {
     activeNodes = [];
   }
 
-  // Mélodie "Joyeux Anniversaire" déclenchée à l'allumage des bougies
-  function playHappyBirthday() {
+  // Mélodie "Joyeux Anniversaire" jouée DEUX FOIS de suite à l'allumage des bougies
+  function playHappyBirthday(repeatCount = 2) {
     const audio = ensureContext();
     if (!audio) return;
 
     stopMelody();
 
-    // Fréquences en Hz (en Do majeur, commençant sur Sol4)
-    const NOTES = {
+    const N = {
+      C4: 261.63,
+      F4: 349.23,
       G4: 392.0,
       A4: 440.0,
       B4: 493.88,
@@ -221,75 +256,76 @@ const AudioEngine = (() => {
       G5: 783.99
     };
 
-    const beat = 0.42; // tempo chaleureux (~142 BPM en croche/noire)
+    const beat = 0.4;
+    // [fréquence mélodie, durée en temps, fréquence basse optionnelle]
     const sequence = [
-      // Joyeux anniversaire
-      [NOTES.G4, 0.75],
-      [NOTES.G4, 0.25],
-      [NOTES.A4, 1.0],
-      [NOTES.G4, 1.0],
-      [NOTES.C5, 1.0],
-      [NOTES.B4, 1.85],
-      // Joyeux anniversaire
-      [NOTES.G4, 0.75],
-      [NOTES.G4, 0.25],
-      [NOTES.A4, 1.0],
-      [NOTES.G4, 1.0],
-      [NOTES.D5, 1.0],
-      [NOTES.C5, 1.85],
-      // Joyeux anniversaire Fatou
-      [NOTES.G4, 0.75],
-      [NOTES.G4, 0.25],
-      [NOTES.G5, 1.0],
-      [NOTES.E5, 1.0],
-      [NOTES.C5, 1.0],
-      [NOTES.B4, 1.0],
-      [NOTES.A4, 1.85],
-      // Joyeux anniversaire
-      [NOTES.F5, 0.75],
-      [NOTES.F5, 0.25],
-      [NOTES.E5, 1.0],
-      [NOTES.C5, 1.0],
-      [NOTES.D5, 1.0],
-      [NOTES.C5, 2.2]
+      [N.G4, 0.75, null],
+      [N.G4, 0.25, null],
+      [N.A4, 1.0, N.C4],
+      [N.G4, 1.0, null],
+      [N.C5, 1.0, N.G4 / 2],
+      [N.B4, 1.85, N.G4 / 2],
+
+      [N.G4, 0.75, null],
+      [N.G4, 0.25, null],
+      [N.A4, 1.0, N.G4 / 2],
+      [N.G4, 1.0, null],
+      [N.D5, 1.0, N.C4],
+      [N.C5, 1.85, N.C4],
+
+      [N.G4, 0.75, null],
+      [N.G4, 0.25, null],
+      [N.G5, 1.0, N.C4],
+      [N.E5, 1.0, null],
+      [N.C5, 1.0, N.F4 / 2],
+      [N.B4, 1.0, null],
+      [N.A4, 1.85, N.F4 / 2],
+
+      [N.F5, 0.75, null],
+      [N.F5, 0.25, null],
+      [N.E5, 1.0, N.C4],
+      [N.C5, 1.0, null],
+      [N.D5, 1.0, N.G4 / 2],
+      [N.C5, 2.1, N.C4]
     ];
 
     let offsetSeconds = 0.08;
-    sequence.forEach(([freq, beats]) => {
-      const dur = beats * beat;
-      const delayMs = offsetSeconds * 1000;
-      const timerId = setTimeout(() => {
-        if (ctx && !isMuted) {
-          playNote(freq, ctx.currentTime, dur * 0.92, 0.18);
-        }
-      }, delayMs);
-      melodyTimers.push(timerId);
-      offsetSeconds += dur;
-    });
+    for (let pass = 0; pass < repeatCount; pass++) {
+      sequence.forEach(([freq, beats, bass]) => {
+        const dur = beats * beat;
+        const delayMs = offsetSeconds * 1000;
+        const timerId = setTimeout(() => {
+          if (ctx && !isMuted) {
+            playNote(freq, ctx.currentTime, dur * 0.94, 0.28, bass);
+          }
+        }, delayMs);
+        melodyTimers.push(timerId);
+        offsetSeconds += dur;
+      });
+      // Petite respiration avant le 2e tour
+      offsetSeconds += 0.55;
+    }
   }
 
-  // Son d'applaudissements synthétisé via Web Audio API
+  // Son d'applaudissements doublé/enrichi + fanfare joyeuse
   function playApplause() {
     const audio = ensureContext();
     if (!audio || isMuted) return;
 
     const now = audio.currentTime;
-    const totalDuration = 3.1;
+    const totalDuration = 3.8;
 
-    // 1. Tapis continu d'applaudissements (bruit filtré modulé)
     const bufferSize = Math.floor(audio.sampleRate * totalDuration);
     const buffer = audio.createBuffer(1, bufferSize, audio.sampleRate);
     const data = buffer.getChannelData(0);
 
     for (let i = 0; i < bufferSize; i++) {
       const t = i / audio.sampleRate;
-      // Enveloppe globale montée douce + longue décroissance
       const env =
-        t < 0.25
-          ? t / 0.25
-          : Math.max(0, 1 - (t - 0.25) / (totalDuration - 0.25));
-      // Crépitement organique des mains
-      const clapBurst = Math.pow(Math.sin(t * 28) * Math.cos(t * 17), 2) * 0.65 + 0.35;
+        t < 0.2
+          ? t / 0.2
+          : Math.max(0, 1 - (t - 0.2) / (totalDuration - 0.2));
+      const clapBurst = Math.pow(Math.sin(t * 30) * Math.cos(t * 19), 2) * 0.65 + 0.35;
       data[i] = (Math.random() * 2 - 1) * env * clapBurst;
     }
 
@@ -298,30 +334,29 @@ const AudioEngine = (() => {
 
     const bandpass = audio.createBiquadFilter();
     bandpass.type = "bandpass";
-    bandpass.frequency.setValueAtTime(1150, now);
-    bandpass.Q.value = 0.75;
+    bandpass.frequency.setValueAtTime(1250, now);
+    bandpass.Q.value = 0.7;
 
     const crowdGain = audio.createGain();
-    crowdGain.gain.setValueAtTime(0.32, now);
+    crowdGain.gain.setValueAtTime(0.45, now);
 
     crowd.connect(bandpass);
     bandpass.connect(crowdGain);
-    crowdGain.connect(masterGain);
+    crowdGain.connect(compressor);
 
     crowd.start(now);
     crowd.stop(now + totalDuration);
     trackNode(crowd);
 
-    // 2. Claps individuels rapprochés pour le réalisme
-    const clapCount = 26;
+    const clapCount = 34;
     for (let i = 0; i < clapCount; i++) {
-      const start = now + Math.random() * 2.1;
-      const clapLen = 0.045;
+      const start = now + Math.random() * 2.6;
+      const clapLen = 0.05;
       const cSize = Math.floor(audio.sampleRate * clapLen);
       const cBuf = audio.createBuffer(1, cSize, audio.sampleRate);
       const cData = cBuf.getChannelData(0);
       for (let j = 0; j < cSize; j++) {
-        cData[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / cSize, 2.2);
+        cData[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / cSize, 2.0);
       }
 
       const src = audio.createBufferSource();
@@ -329,24 +364,25 @@ const AudioEngine = (() => {
 
       const filter = audio.createBiquadFilter();
       filter.type = "bandpass";
-      filter.frequency.value = 950 + Math.random() * 1100;
-      filter.Q.value = 1.6;
+      filter.frequency.value = 950 + Math.random() * 1200;
+      filter.Q.value = 1.5;
 
       const gain = audio.createGain();
-      gain.gain.value = 0.14 + Math.random() * 0.1;
+      gain.gain.value = 0.2 + Math.random() * 0.14;
 
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(masterGain);
+      gain.connect(compressor);
 
       src.start(start);
       src.stop(start + clapLen);
       trackNode(src);
     }
 
-    // 3. Accord chaleureux final
-    [523.25, 659.25, 783.99].forEach((freq, idx) => {
-      playNote(freq, now + 0.06 + idx * 0.04, 1.3, 0.09);
+    // Double arpège festif
+    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+      playNote(freq, now + 0.05 + idx * 0.06, 1.1, 0.16);
+      playNote(freq, now + 0.95 + idx * 0.06, 1.3, 0.14);
     });
   }
 
@@ -367,6 +403,7 @@ const AudioEngine = (() => {
 const state = {
   currentStep: 1,
   isTransitioning: false,
+  destination: "dubai", // dubai | canada
   bookIndex: 0,
   isBookTurning: false,
   isBookClosed: false,
@@ -377,9 +414,13 @@ const state = {
 /* ============================================================================
    RÉFÉRENCES DOM
    ============================================================================ */
-const screens = Array.from(document.querySelectorAll(".screen"));
 const stepDots = Array.from(document.querySelectorAll(".step-dot"));
 const soundToggleBtn = document.getElementById("sound-toggle");
+const bgToggleBtn = document.getElementById("bg-toggle");
+const bgToggleIcon = document.getElementById("bg-toggle-icon");
+const bgToggleLabel = document.getElementById("bg-toggle-label");
+const dubaiBg = document.querySelector(".bg-photo--dubai");
+const canadaBg = document.querySelector(".bg-photo--canada");
 
 // Étape 1 & 2
 const btnStart = document.getElementById("btn-start");
@@ -412,6 +453,21 @@ const birthdayCelebration = document.getElementById("birthday-celebration");
 const btnFinish = document.getElementById("btn-finish");
 
 /* ============================================================================
+   GESTION DU DÉCOR DUBAÏ / CANADA
+   ============================================================================ */
+function setDestination(dest) {
+  state.destination = dest;
+  document.body.setAttribute("data-destination", dest);
+
+  const isDubai = dest === "dubai";
+  dubaiBg.classList.toggle("is-visible", isDubai);
+  canadaBg.classList.toggle("is-visible", !isDubai);
+
+  bgToggleIcon.textContent = isDubai ? "🏙️" : "🍁";
+  bgToggleLabel.textContent = isDubai ? "Dubaï" : "Canada";
+}
+
+/* ============================================================================
    NAVIGATION ENTRE LES ÉCRANS (1 SEUL ACTIF À LA FOIS)
    ============================================================================ */
 function updateStepDots(stepNumber) {
@@ -433,18 +489,30 @@ function goToStep(nextStep) {
   currentScreen.classList.add("is-leaving");
   currentScreen.setAttribute("aria-hidden", "true");
 
+  // Alterner naturellement Dubaï & Canada au fil des étapes
+  const stepDestinations = {
+    1: "dubai",
+    2: "canada",
+    3: "dubai",
+    4: "canada",
+    5: "dubai"
+  };
+  if (stepDestinations[nextStep]) {
+    setDestination(stepDestinations[nextStep]);
+  }
+
   setTimeout(() => {
     currentScreen.classList.remove("is-active", "is-leaving");
     currentScreen.hidden = true;
 
     targetScreen.hidden = false;
     targetScreen.setAttribute("aria-hidden", "false");
-    // Forcer le recalcul pour rejouer l'animation proprement
     void targetScreen.offsetWidth;
     targetScreen.classList.add("is-active");
 
     state.currentStep = nextStep;
     state.isTransitioning = false;
+    document.body.setAttribute("data-step", String(nextStep));
     updateStepDots(nextStep);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, 260);
@@ -471,6 +539,11 @@ function renderBookPage() {
   const formattedNum = String(current + 1).padStart(2, "0");
   const isLast = current >= total - 1;
 
+  // Appliquer une palette colorée différente par page
+  const [c1, c2] = PAGE_PALETTES[current % PAGE_PALETTES.length];
+  document.documentElement.style.setProperty("--page-accent", c1);
+  document.documentElement.style.setProperty("--page-accent-2", c2);
+
   bookPhraseEl.textContent = entry.text;
   bookLeftNumber.textContent = formattedNum;
   bookLeftTag.textContent = entry.tag;
@@ -480,6 +553,13 @@ function renderBookPage() {
   bookProgressLabel.textContent = `Page ${current + 1} / ${total}`;
   bookProgressFill.style.width = `${((current + 1) / total) * 100}%`;
 
+  // Changer l'arrière-plan entre Dubaï et Canada selon les pages du livre
+  if (current === 5) {
+    setDestination("canada");
+  } else if (current === 4) {
+    setDestination("dubai");
+  }
+
   if (isLast) {
     btnBookNext.textContent = "Fermer le livre";
     btnBookClose.classList.add("is-hidden");
@@ -487,7 +567,7 @@ function renderBookPage() {
   } else {
     btnBookNext.textContent = "Suivant";
     btnBookClose.classList.remove("is-hidden");
-    bookTapHint.textContent = "Touche la page pour continuer";
+    bookTapHint.textContent = "Touche la page pour la suite";
   }
 }
 
@@ -538,7 +618,7 @@ function closeBook() {
 }
 
 /* ============================================================================
-   ÉTAPE 4 : PRÉPARATION DU GÂTEAU, BOUGIES, CONFETTIS & MUSIQUE
+   ÉTAPE 4 : PRÉPARATION DU GÂTEAU, BOUGIES, CONFETTIS & MUSIQUE (x2)
    ============================================================================ */
 function startCakePreparation() {
   if (state.cakeStage !== "idle") return;
@@ -547,11 +627,11 @@ function startCakePreparation() {
   btnBakeCake.classList.add("is-hidden");
 
   const sequence = [
-    { delay: 0, stage: "stand", label: "Installation du socle…" },
-    { delay: 650, stage: "sponge", label: "Montage de la génoise dorée…" },
-    { delay: 1350, stage: "icing", label: "Nappage du glaçage tout doux…" },
-    { delay: 2050, stage: "deco", label: "Pose de la décoration « 20 »…" },
-    { delay: 2750, stage: "lit", label: "Les bougies sont allumées — fais un vœu !" }
+    { delay: 0, stage: "stand", label: "Mise en place du plateau turbo brillant…" },
+    { delay: 620, stage: "sponge", label: "Empilage de la génoise ultra moelleuse…" },
+    { delay: 1280, stage: "icing", label: "Pluie de glaçage coloré…" },
+    { delay: 1960, stage: "deco", label: "Pose du badge « 20 » et des vermicelles…" },
+    { delay: 2650, stage: "lit", label: "Bougies allumées ! Fais ton plus grand vœu 🔥" }
   ];
 
   sequence.forEach((item) => {
@@ -562,7 +642,8 @@ function startCakePreparation() {
       if (item.stage === "lit") {
         state.cakeStage = "lit";
         btnBlowCandles.classList.remove("is-hidden");
-        AudioEngine.playHappyBirthday();
+        // Joue la mélodie "Joyeux Anniversaire" DEUX FOIS de suite
+        AudioEngine.playHappyBirthday(2);
       }
     }, item.delay);
     state.cakeTimers.push(id);
@@ -572,31 +653,41 @@ function startCakePreparation() {
 function launchConfetti() {
   if (typeof window.confetti !== "function") return;
 
-  const colors = ["#c86d51", "#d89e3c", "#f6d7b0", "#e98a73", "#ffffff"];
+  const colors = ["#ff5d8f", "#ff9e00", "#ffd166", "#00bbf9", "#06d6a0", "#8338ec"];
 
   window.confetti({
-    particleCount: 85,
-    spread: 75,
-    origin: { y: 0.62 },
+    particleCount: 110,
+    spread: 85,
+    origin: { y: 0.6 },
     colors
   });
 
   setTimeout(() => {
     window.confetti({
-      particleCount: 55,
+      particleCount: 70,
       angle: 60,
-      spread: 55,
-      origin: { x: 0.1, y: 0.65 },
+      spread: 60,
+      origin: { x: 0.08, y: 0.65 },
       colors
     });
     window.confetti({
-      particleCount: 55,
+      particleCount: 70,
       angle: 120,
-      spread: 55,
-      origin: { x: 0.9, y: 0.65 },
+      spread: 60,
+      origin: { x: 0.92, y: 0.65 },
       colors
     });
   }, 240);
+
+  setTimeout(() => {
+    window.confetti({
+      particleCount: 80,
+      spread: 100,
+      startVelocity: 42,
+      origin: { y: 0.45 },
+      colors
+    });
+  }, 560);
 }
 
 function blowOutCandles() {
@@ -604,7 +695,7 @@ function blowOutCandles() {
 
   state.cakeStage = "blown";
   cakeScene.setAttribute("data-stage", "blown");
-  cakeStatusText.textContent = "Vœu enregistré !";
+  cakeStatusText.textContent = "Vœu envoyé vers Dubaï et le Canada ! ✨";
 
   btnBlowCandles.classList.add("is-hidden");
   AudioEngine.stopMelody();
@@ -619,6 +710,11 @@ function blowOutCandles() {
 /* ============================================================================
    ÉVÉNEMENTS
    ============================================================================ */
+bgToggleBtn.addEventListener("click", () => {
+  AudioEngine.playClick();
+  setDestination(state.destination === "dubai" ? "canada" : "dubai");
+});
+
 soundToggleBtn.addEventListener("click", () => {
   const nextMuted = !AudioEngine.getMuted();
   AudioEngine.setMuted(nextMuted);
@@ -677,5 +773,6 @@ btnFinish.addEventListener("click", () => {
   goToStep(5);
 });
 
-// Initialisation initiale du livre (en RAM)
+// Initialisation en RAM
+setDestination("dubai");
 renderBookPage();
